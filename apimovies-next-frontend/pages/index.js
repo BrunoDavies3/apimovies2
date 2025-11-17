@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import MovieCard from "../components/MovieCard";
 import styles from "../styles/Home.module.css";
+import Navbar from "../components/Navbar";
+
 
 export default function Home() {
   const [movies, setMovies] = useState([]);
@@ -23,8 +25,9 @@ export default function Home() {
   }, []);
 
   return (
+    <>
+    <Navbar/>
     <main className={styles.main}>
-      <h1 className={styles.title}>🎬 API MOVIES</h1>
       <div className={styles.grid}>
         {movies.length === 0 ? (
           <p>Nenhum filme encontrado.</p>
@@ -35,5 +38,6 @@ export default function Home() {
         )}
       </div>
     </main>
+    </>
   );
 }
